@@ -273,4 +273,4 @@ No incluido de forma deliberada:
 
 ## Licencia
 
-Este repositorio no incluye un archivo `LICENSE`; antes de reutilizarlo o hacerlo público, añade la licencia que corresponda. Bulma conserva su propia licencia MIT en `static/vendor/bulma/LICENSE`.
+Distribuido bajo la licencia MIT. Consulta el archivo [LICENSE](./LICENSE). Bulma conserva su propia licencia MIT en `static/vendor/bulma/LICENSE`.
