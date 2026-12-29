@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Autores · {{ config.title }}{% endblock title %}
+{% block description %}Conoce a las personas que escriben en {{ config.title }}.{% endblock description %}
+
+{% block content %}
+{% set autores_data = load_data(path="data/autores.toml") %}
+{% set autores_ordenados = terms | sort(attribute="name") %}
+<header class="page-header">
+  <p class="eyebrow">Taxonomía</p>
+  <h1 class="title is-2">Autores</h1>
+  <p class="subtitle is-5 page-header__lead">Las personas que firman los artículos de esta bitácora.</p>
+</header>
+
+<div class="author-grid">
+  {% for term in autores_ordenados %}
+    {% set datos = autores_data[term.slug] %}
+    {% set total = term.pages | length %}
+    <article class="card author-card">
+      <div class="card-content author-card__content">
+        <div class="author-card__header">
+          <span class="avatar" aria-hidden="true">{{ datos.initials }}</span>
+          <div>
+            <h2 class="title is-4 author-card__name">
+              <a href="{{ term.permalink }}">{{ term.name }}</a>
+            </h2>
+            <p class="author-card__role">{{ datos.role }}</p>
+          </div>
+        </div>
+        <p class="author-card__bio">{{ datos.bio }}</p>
+        <div class="author-card__footer">
+          <span class="author-card__count">{{ total }} artículo{% if total != 1 %}s{% endif %}</span>
+          <a class="button is-small is-light" href="{{ term.permalink }}">Ver publicaciones</a>
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% endblock content %}

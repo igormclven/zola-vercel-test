@@ -1,0 +1,18 @@
+base_url = "https://zola-vercel-test.vercel.app"
+title = "Bitácora Zola"
+description = "Plantilla base para publicar un blog estático con Zola: etiquetas, autores y paginación."
+default_language = "es"
+author = "Equipo editorial"
+
+# Cada taxonomía genera su listado y una página por término. La paginación
+# se aplica a las páginas de término (etiquetas y autores concretos).
+taxonomies = [
+  { name = "etiquetas", paginate_by = 3, paginate_path = "pagina" },
+  { name = "autores", paginate_by = 3, paginate_path = "pagina" },
+]
+
+# Las páginas paginadas no son canónicas; las dejamos fuera del sitemap.
+exclude_paginated_pages_in_sitemap = "all"
+
+[extra]
+tagline = "Plantilla base para publicar con Zola"

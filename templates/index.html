@@ -1,8 +1,94 @@
 {% extends "base.html" %}
 
+{% block title %}{{ config.title }} — {{ config.extra.tagline }}{% endblock title %}
+
 {% block content %}
-<h1 class="title">
-  MicroSitio para Pruebas ACM
-</h1>
-<p>Click <a href="/blog/">aquí</a> para ver los posts.</p>
+{% set blog = get_section(path="blog/_index.md") %}
+{% set tax_etiquetas = get_taxonomy(kind="etiquetas") %}
+{% set tax_autores = get_taxonomy(kind="autores") %}
+{% set autores_data = load_data(path="data/autores.toml") %}
+{% set etiquetas_ordenadas = tax_etiquetas.items | sort(attribute="name") %}
+{% set autores_ordenados = tax_autores.items | sort(attribute="name") %}
+
+<section class="home-hero">
+  <p class="eyebrow eyebrow--light">Plantilla base · Zola + Bulma</p>
+  <h1 class="title is-1 home-hero__title">{{ config.title }}</h1>
+  <p class="subtitle is-4 home-hero__tagline">{{ config.extra.tagline }}</p>
+  <p class="home-hero__lead">{{ config.description }}</p>
+  <div class="buttons home-hero__actions">
+    <a class="button is-light home-hero__button" href="{{ blog.permalink }}">Leer el blog</a>
+    <a class="button is-outlined home-hero__button home-hero__button--ghost" href="{{ tax_etiquetas.permalink }}">Explorar etiquetas</a>
+  </div>
+  <dl class="home-hero__facts">
+    <div>
+      <dt>Artículos</dt>
+      <dd>{{ blog.pages | length }}</dd>
+    </div>
+    <div>
+      <dt>Autores</dt>
+      <dd>{{ tax_autores.items | length }}</dd>
+    </div>
+    <div>
+      <dt>JavaScript</dt>
+      <dd>0 KB</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="home-section" aria-labelledby="ultimos-articulos">
+  <div class="home-section__heading">
+    <div>
+      <p class="eyebrow">Del blog</p>
+      <h2 class="title is-3" id="ultimos-articulos">Últimos artículos</h2>
+    </div>
+    <a class="button is-small is-light home-section__more" href="{{ blog.permalink }}">Ver todos los artículos</a>
+  </div>
+  <div class="post-grid">
+    {% for page in blog.pages[:3] %}
+      {% include "partials/post-card.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="explorar">
+  <div class="home-section__heading">
+    <div>
+      <p class="eyebrow">Taxonomías</p>
+      <h2 class="title is-3" id="explorar">Explora por etiquetas y autores</h2>
+    </div>
+  </div>
+  <div class="columns is-variable is-5">
+    <div class="column">
+      <div class="explore-card">
+        <h3 class="title is-5">Etiquetas</h3>
+        <p class="explore-card__intro">Temas tratados en el blog.</p>
+        <div class="tags explore-card__tags">
+          {% for term in etiquetas_ordenadas %}
+            <a class="tag" href="{{ term.permalink }}">#{{ term.name }} <span class="tag__count">{{ term.pages | length }}</span></a>
+          {% endfor %}
+        </div>
+        <a class="explore-card__link" href="{{ tax_etiquetas.permalink }}">Ver todas las etiquetas →</a>
+      </div>
+    </div>
+    <div class="column">
+      <div class="explore-card">
+        <h3 class="title is-5">Autores</h3>
+        <p class="explore-card__intro">Quienes firman los artículos de ejemplo.</p>
+        <ul class="explore-card__authors">
+          {% for term in autores_ordenados %}
+            {% set datos = autores_data[term.slug] %}
+            <li>
+              <span class="avatar avatar--small" aria-hidden="true">{{ datos.initials }}</span>
+              <span class="explore-card__author">
+                <a href="{{ term.permalink }}">{{ term.name }}</a>
+                <small>{{ datos.role }}</small>
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+        <a class="explore-card__link" href="{{ tax_autores.permalink }}">Conocer a los autores →</a>
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock content %}
