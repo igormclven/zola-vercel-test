@@ -25,7 +25,7 @@ sitio se genera por completo en tiempo de compilación.
 - Páginas de autor con biografía y publicaciones paginadas.
 - Diseño responsive y accesible construido con Bulma 1.0.4 y CSS propio.
 - Metadatos básicos, sitemap, `robots.txt` y una página 404 personalizada.
-- Configuración lista para Vercel y comprobaciones automáticas en GitHub Actions.
+- Configuración lista para Vercel y scripts de comprobación incluidos.
 
 ## Cómo empezar
 

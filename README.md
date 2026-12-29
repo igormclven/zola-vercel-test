@@ -10,8 +10,7 @@ El sitio está pensado como punto de partida reutilizable. No usa JavaScript de 
 |---|---|---|
 | [Zola](https://www.getzola.org/) | 0.23.6 | Generador estático y Tera 2 incluido |
 | [Bulma](https://bulma.io/) | 1.0.4 | CSS local en `static/vendor/bulma/` (licencia MIT) |
-| GitHub Actions | — | CI con build, enlaces internos y pruebas de humo |
-| Vercel | — | Despliegue estático con binario `musl` de Zola |
+| Vercel | — | Build, despliegue estático y previews con binario `musl` de Zola |
 
 La URL canónica configurada es `https://zola-vercel-test.vercel.app`.
 
@@ -35,7 +34,7 @@ zola build   # genera el sitio en public/
 
 `public/` se regenera en cada compilación y está ignorada por Git.
 
-En Linux x86_64 también puedes usar el binario que descargan Vercel y CI:
+En Linux x86_64 también puedes usar el binario que descarga Vercel:
 
 ```bash
 bash scripts/install-zola.sh
@@ -49,7 +48,6 @@ El script descarga el binario estático `x86_64-unknown-linux-musl`, comprueba s
 ```text
 .
 ├── .github/
-│   ├── workflows/ci.yml              # build, enlaces internos y pruebas de humo
 │   ├── workflows/external-links.yml  # comprobación semanal de enlaces externos
 │   └── dependabot.yml                # actualización de GitHub Actions
 ├── content/
@@ -75,7 +73,7 @@ El script descarga el binario estático `x86_64-unknown-linux-musl`, comprueba s
 │   ├── partials/                     # cabecera, pie, tarjeta y paginación
 │   ├── etiquetas/{list,single}.html
 │   └── autores/{list,single}.html
-├── .zola-version                     # versión de Zola usada por CI y Vercel
+├── .zola-version                     # versión de Zola usada por Vercel y external-links
 ├── .zola-version.sha256              # SHA-256 del archivo .tar.gz de esa versión
 ├── vercel.json
 └── zola.toml
@@ -220,16 +218,16 @@ Vercel tiene un preset integrado de Zola, pero las versiones posteriores a 0.19.
 
 Si el proyecto pertenece a otra cuenta u equipo, la configuración versionada no requiere acceso desde la CLI: basta con que ese proyecto esté conectado al repositorio y use la raíz como directorio.
 
-## Integración continua
+## Comprobaciones y enlaces externos
 
-`.github/workflows/ci.yml` se ejecuta en pull requests, en pushes a `main` y manualmente:
+El flujo de build y despliegue lo lleva Vercel mediante `scripts/vercel-build.sh`. Antes de publicar cambios, puedes repetir las comprobaciones en local:
 
-1. Instala Zola con `scripts/install-zola.sh` y comprueba que la versión coincide con `.zola-version`.
-2. Ejecuta `zola check --skip-external-links` para validar la compilación y los enlaces internos.
-3. Ejecuta `zola build`.
-4. Ejecuta `scripts/smoke-test.sh`, que verifica rutas, aliases, canonical, paginación, sitemap, robots y 404, y que no queden restos del contenido antiguo ni del CDN.
+1. Instala Zola con `bash scripts/install-zola.sh` y comprueba que la versión coincide con `.zola-version`.
+2. Ejecuta `./zola check --skip-external-links` para validar la compilación y los enlaces internos.
+3. Ejecuta `./zola build`.
+4. Ejecuta `bash scripts/smoke-test.sh`, que verifica rutas, aliases, canonical, paginación, sitemap, robots y 404, y que no queden restos del contenido antiguo ni del CDN.
 
-Los enlaces externos se comprueban por separado en `.github/workflows/external-links.yml` cada lunes y mediante ejecución manual, para que la caída de un sitio de terceros no bloquee los pull requests.
+Los enlaces externos se comprueban por separado en `.github/workflows/external-links.yml` cada lunes y mediante ejecución manual, para que la caída de un sitio de terceros no bloquee los despliegues.
 
 Dependabot actualiza únicamente las GitHub Actions. Zola y Bulma se actualizan a mano porque el binario y el CSS están fijados en el repositorio.
 
@@ -256,7 +254,7 @@ Dependabot actualiza únicamente las GitHub Actions. Zola y Bulma se actualizan 
 
 ### GitHub Actions
 
-Dependabot abre un pull request mensual con las acciones actualizadas. Si prefieres hacerlo a mano, actualiza el SHA fijado y el comentario de versión en ambos workflows.
+Dependabot abre un pull request mensual con las acciones actualizadas. Si prefieres hacerlo a mano, actualiza el SHA fijado y el comentario de versión en `.github/workflows/external-links.yml`.
 
 ## Alcance
 
@@ -265,7 +263,7 @@ Incluido:
 - Portada, blog paginado, etiquetas, autores y páginas de término.
 - Metadatos básicos (`title`, `description`, `canonical`), sitemap, `robots.txt` y 404 con `noindex`.
 - Diseño responsive y accesible, sin JavaScript de cliente.
-- Configuración de Vercel y CI.
+- Configuración de Vercel y comprobación semanal de enlaces externos.
 
 No incluido de forma deliberada:
 
