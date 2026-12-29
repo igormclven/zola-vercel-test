@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "installCommand": "bash scripts/install-zola.sh",
+  "buildCommand": "bash scripts/vercel-build.sh",
+  "outputDirectory": "public",
+  "trailingSlash": true
+}

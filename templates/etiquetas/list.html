@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Etiquetas · {{ config.title }}{% endblock title %}
+{% block description %}Todas las etiquetas de {{ config.title }}, ordenadas por tema.{% endblock description %}
+
+{% block content %}
+{% set etiquetas_ordenadas = terms | sort(attribute="name") %}
+<header class="page-header">
+  <p class="eyebrow">Taxonomía</p>
+  <h1 class="title is-2">Etiquetas</h1>
+  <p class="subtitle is-5 page-header__lead">Explora los artículos agrupados por tema.</p>
+</header>
+
+<div class="tag-cloud">
+  {% for term in etiquetas_ordenadas %}
+    {% set total = term.pages | length %}
+    <a class="tag-cloud__item" href="{{ term.permalink }}">
+      <span class="tag-cloud__name">#{{ term.name }}</span>
+      <span class="tag-cloud__count">{{ total }} artículo{% if total != 1 %}s{% endif %}</span>
+    </a>
+  {% endfor %}
+</div>
+{% endblock content %}

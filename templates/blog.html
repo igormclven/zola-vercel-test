@@ -1,12 +1,32 @@
 {% extends "base.html" %}
 
+{% block title %}Blog{% if paginator.current_index > 1 %} · Página {{ paginator.current_index }}{% endif %} · {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description or config.description }}{% endblock description %}
+
 {% block content %}
-<h1 class="title">
-  {{ section.title }}
-</h1>
-<ul>
-  {% for page in section.pages %}
-  <li><a href="{{ page.permalink | safe }}">{{ page.title }}</a></li>
+{% set descripcion = section.description or "" %}
+<header class="page-header">
+  <p class="eyebrow">Artículos</p>
+  <h1 class="title is-2">{{ section.title }}</h1>
+  {% if descripcion %}
+  <p class="subtitle is-5 page-header__lead">{{ descripcion }}</p>
+  {% endif %}
+  {% if paginator.current_index > 1 %}
+  <p class="page-header__page">Página {{ paginator.current_index }} de {{ paginator.number_pagers }}</p>
+  {% endif %}
+</header>
+
+{% if paginator.current_index == 1 %}
+<div class="section-intro">
+  {{ section.content | safe }}
+</div>
+{% endif %}
+
+<div class="post-grid">
+  {% for page in paginator.pages %}
+    {% include "partials/post-card.html" %}
   {% endfor %}
-</ul>
+</div>
+
+{% include "partials/pagination.html" %}
 {% endblock content %}

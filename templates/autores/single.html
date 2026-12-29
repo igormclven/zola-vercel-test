@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ term.name }}{% if paginator.current_index > 1 %} · Página {{ paginator.current_index }}{% endif %} · {{ config.title }}{% endblock title %}
+{% block description %}Perfil y publicaciones de {{ term.name }} en {{ config.title }}.{% endblock description %}
+
+{% block content %}
+{% set autores_data = load_data(path="data/autores.toml") %}
+{% set datos = autores_data[term.slug] %}
+{% set listado_autores = get_taxonomy(kind="autores") %}
+<header class="page-header author-header">
+  <span class="avatar avatar--large" aria-hidden="true">{{ datos.initials }}</span>
+  <div>
+    <p class="eyebrow"><a href="{{ listado_autores.permalink }}">Autores</a></p>
+    <h1 class="title is-2">{{ term.name }}</h1>
+    <p class="subtitle is-5 page-header__lead">{{ datos.role }}</p>
+    <p class="author-header__bio">{{ datos.bio }}</p>
+    {% if paginator.current_index > 1 %}
+    <p class="page-header__page">Página {{ paginator.current_index }} de {{ paginator.number_pagers }}</p>
+    {% endif %}
+  </div>
+</header>
+
+<h2 class="title is-4 author-posts__title">Publicaciones</h2>
+<div class="post-grid">
+  {% for page in paginator.pages %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+</div>
+
+{% include "partials/pagination.html" %}
+{% endblock content %}

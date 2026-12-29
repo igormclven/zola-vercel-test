@@ -1,0 +1,32 @@
+{% set blog = get_section(path="blog/_index.md") %}
+{% set tax_etiquetas = get_taxonomy(kind="etiquetas") %}
+{% set tax_autores = get_taxonomy(kind="autores") %}
+{% set ruta_actual = current_path or "/404.html" %}
+{% set en_inicio = ruta_actual == "/" %}
+{% set en_blog = ruta_actual is starting_with(pat="/blog") %}
+{% set en_etiquetas = ruta_actual is starting_with(pat="/etiquetas") %}
+{% set en_autores = ruta_actual is starting_with(pat="/autores") %}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-brand" href="{{ get_url(path='@/_index.md') }}">
+      <span class="site-brand__mark" aria-hidden="true">BZ</span>
+      <span class="site-brand__name">{{ config.title }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <ul class="site-nav__links">
+        <li>
+          <a class="site-nav__link" href="{{ get_url(path='@/_index.md') }}"{% if en_inicio %} aria-current="page"{% endif %}>Inicio</a>
+        </li>
+        <li>
+          <a class="site-nav__link" href="{{ blog.permalink }}"{% if en_blog %} aria-current="page"{% endif %}>Blog</a>
+        </li>
+        <li>
+          <a class="site-nav__link" href="{{ tax_etiquetas.permalink }}"{% if en_etiquetas %} aria-current="page"{% endif %}>Etiquetas</a>
+        </li>
+        <li>
+          <a class="site-nav__link" href="{{ tax_autores.permalink }}"{% if en_autores %} aria-current="page"{% endif %}>Autores</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

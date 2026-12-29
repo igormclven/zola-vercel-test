@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Página no encontrada · {{ config.title }}{% endblock title %}
+{% block canonical %}{% endblock canonical %}
+{% block head %}<meta name="robots" content="noindex">{% endblock head %}
+
+{% block content %}
+<section class="not-found">
+  <p class="not-found__code" aria-hidden="true">404</p>
+  <h1 class="title is-2">Esta página no existe</h1>
+  <p class="subtitle is-5 not-found__lead">Puede que el enlace haya cambiado o que la dirección tenga algún error.</p>
+  <div class="buttons is-centered">
+    <a class="button is-primary" href="{{ get_url(path='@/_index.md') }}">Volver al inicio</a>
+    <a class="button is-light" href="{{ get_url(path='@/blog/_index.md') }}">Ir al blog</a>
+  </div>
+</section>
+{% endblock content %}

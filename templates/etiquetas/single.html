@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Etiqueta: {{ term.name }}{% if paginator.current_index > 1 %} · Página {{ paginator.current_index }}{% endif %} · {{ config.title }}{% endblock title %}
+{% block description %}Artículos etiquetados como «{{ term.name }}» en {{ config.title }}.{% endblock description %}
+
+{% block content %}
+{% set total = term.pages | length %}
+{% set listado_etiquetas = get_taxonomy(kind="etiquetas") %}
+<header class="page-header">
+  <p class="eyebrow"><a href="{{ listado_etiquetas.permalink }}">Etiquetas</a></p>
+  <h1 class="title is-2">#{{ term.name }}</h1>
+  <p class="subtitle is-5 page-header__lead">{{ total }} artículo{% if total != 1 %}s{% endif %} con esta etiqueta.</p>
+  {% if paginator.current_index > 1 %}
+  <p class="page-header__page">Página {{ paginator.current_index }} de {{ paginator.number_pagers }}</p>
+  {% endif %}
+</header>
+
+<div class="post-grid">
+  {% for page in paginator.pages %}
+    {% include "partials/post-card.html" %}
+  {% endfor %}
+</div>
+
+{% include "partials/pagination.html" %}
+{% endblock content %}

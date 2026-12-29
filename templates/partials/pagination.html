@@ -1,0 +1,15 @@
+{% if paginator.number_pagers > 1 %}
+<nav class="blog-pagination" aria-label="Paginación de artículos">
+  {% if paginator.previous %}
+    <a class="button is-small is-light" href="{{ paginator.previous }}" rel="prev">← Anterior</a>
+  {% else %}
+    <button class="button is-small is-light" type="button" disabled>← Anterior</button>
+  {% endif %}
+  <p class="blog-pagination__status">Página {{ paginator.current_index }} de {{ paginator.number_pagers }}</p>
+  {% if paginator.next %}
+    <a class="button is-small is-light" href="{{ paginator.next }}" rel="next">Siguiente →</a>
+  {% else %}
+    <button class="button is-small is-light" type="button" disabled>Siguiente →</button>
+  {% endif %}
+</nav>
+{% endif %}

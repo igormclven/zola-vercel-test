@@ -1,0 +1,19 @@
+# Perfiles de ejemplo para la taxonomía «autores».
+# La clave de cada entrada debe coincidir con el slug que Zola genera a partir
+# del nombre usado en el front matter de los artículos.
+# Sustituye estos datos por los de las personas reales de tu proyecto.
+
+[equipo-editorial]
+role = "Documentación"
+initials = "EE"
+bio = "Equipo de ejemplo que mantiene la documentación y los artículos de bienvenida de esta plantilla."
+
+[ana-torres]
+role = "Desarrollo"
+initials = "AT"
+bio = "Autora de ejemplo. En un proyecto real, este espacio presenta a quien escribe y su experiencia."
+
+[luis-mendoza]
+role = "Diseño editorial"
+initials = "LM"
+bio = "Autor de ejemplo. Su perfil sirve para mostrar cómo se enlazan las biografías con las entradas del blog."
